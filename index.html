@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Zakat Calculator - Calculate your zakat obligations easily.">
+    <title>Zakat Calculator - Calculate Your Zakat</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">🕌 Zakat<span>Calc</span></a>
+            <div class="nav-links">
+                <a href="#calculator">Calculator</a>
+                <a href="#info">Learn</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="container hero-content">
+            <span class="badge">📊 Easy Calculation</span>
+            <h1>Zakat <span class="gradient-text">Calculator</span></h1>
+            <p class="subtitle">Calculate your zakat obligations easily and accurately. Fulfill your duty with
+                confidence.</p>
+        </div>
+    </section>
+
+    <section id="calculator" class="calculator-section">
+        <div class="container">
+            <div class="calculator-tabs">
+                <button class="tab-btn active" data-tab="savings">💰 Savings</button>
+                <button class="tab-btn" data-tab="gold">🥇 Gold</button>
+                <button class="tab-btn" data-tab="silver">🥈 Silver</button>
+                <button class="tab-btn" data-tab="income">💼 Income</button>
+                <button class="tab-btn" data-tab="fitrah">🌙 Fitrah</button>
+            </div>
+
+            <!-- Savings Zakat -->
+            <div class="tab-content active" id="savings-tab">
+                <div class="calc-card">
+                    <h3>💰 Zakat on Savings</h3>
+                    <p class="calc-desc">Calculate zakat on your savings that have been held for one lunar year (haul).
+                    </p>
+
+                    <div class="form-group">
+                        <label>Total Savings ($)</label>
+                        <input type="number" id="savingsAmount" placeholder="Enter total savings" min="0">
+                    </div>
+
+                    <div class="nisab-info">
+                        <span>Nisab Threshold:</span>
+                        <strong id="savingsNisab">$5,000</strong>
+                        <small>(Approx. 85g of gold value)</small>
+                    </div>
+
+                    <button class="btn btn-primary btn-full" onclick="calculateSavingsZakat()">Calculate Zakat</button>
+
+                    <div class="result-box" id="savingsResult"></div>
+                </div>
+            </div>
+
+            <!-- Gold Zakat -->
+            <div class="tab-content" id="gold-tab">
+                <div class="calc-card">
+                    <h3>🥇 Zakat on Gold</h3>
+                    <p class="calc-desc">Calculate zakat on gold jewelry and assets.</p>
+
+                    <div class="form-group">
+                        <label>Gold Weight (grams)</label>
+                        <input type="number" id="goldWeight" placeholder="Enter gold weight in grams" min="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Current Gold Price ($/gram)</label>
+                        <input type="number" id="goldPrice" placeholder="Enter current gold price" value="60" min="0">
+                    </div>
+
+                    <div class="nisab-info">
+                        <span>Nisab Threshold:</span>
+                        <strong>85 grams</strong>
+                    </div>
+
+                    <button class="btn btn-primary btn-full" onclick="calculateGoldZakat()">Calculate Zakat</button>
+
+                    <div class="result-box" id="goldResult"></div>
+                </div>
+            </div>
+
+            <!-- Silver Zakat -->
+            <div class="tab-content" id="silver-tab">
+                <div class="calc-card">
+                    <h3>🥈 Zakat on Silver</h3>
+                    <p class="calc-desc">Calculate zakat on silver assets.</p>
+
+                    <div class="form-group">
+                        <label>Silver Weight (grams)</label>
+                        <input type="number" id="silverWeight" placeholder="Enter silver weight in grams" min="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Current Silver Price ($/gram)</label>
+                        <input type="number" id="silverPrice" placeholder="Enter current silver price" value="0.75"
+                            min="0" step="0.01">
+                    </div>
+
+                    <div class="nisab-info">
+                        <span>Nisab Threshold:</span>
+                        <strong>595 grams</strong>
+                    </div>
+
+                    <button class="btn btn-primary btn-full" onclick="calculateSilverZakat()">Calculate Zakat</button>
+
+                    <div class="result-box" id="silverResult"></div>
+                </div>
+            </div>
+
+            <!-- Income Zakat -->
+            <div class="tab-content" id="income-tab">
+                <div class="calc-card">
+                    <h3>💼 Zakat on Income</h3>
+                    <p class="calc-desc">Calculate zakat on your annual income (after deductions).</p>
+
+                    <div class="form-group">
+                        <label>Annual Gross Income ($)</label>
+                        <input type="number" id="grossIncome" placeholder="Enter annual income" min="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Essential Expenses ($)</label>
+                        <input type="number" id="expenses" placeholder="Living costs, debts, etc." min="0">
+                    </div>
+
+                    <div class="nisab-info">
+                        <span>Net Income:</span>
+                        <strong id="netIncome">$0</strong>
+                    </div>
+
+                    <button class="btn btn-primary btn-full" onclick="calculateIncomeZakat()">Calculate Zakat</button>
+
+                    <div class="result-box" id="incomeResult"></div>
+                </div>
+            </div>
+
+            <!-- Zakat Fitrah -->
+            <div class="tab-content" id="fitrah-tab">
+                <div class="calc-card">
+                    <h3>🌙 Zakat Fitrah</h3>
+                    <p class="calc-desc">Calculate Zakat Fitrah for Ramadan. Typically equivalent to one Sa' of staple
+                        food.</p>
+
+                    <div class="form-group">
+                        <label>Number of People in Household</label>
+                        <input type="number" id="familyMembers" placeholder="Enter number of people" min="1" value="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Fitrah Rate per Person ($)</label>
+                        <input type="number" id="fitrahRate" placeholder="Local rate" value="10" min="0" step="0.5">
+                    </div>
+
+                    <button class="btn btn-primary btn-full" onclick="calculateFitrah()">Calculate Fitrah</button>
+
+                    <div class="result-box" id="fitrahResult"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="info" class="info-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">LEARN</span>
+                <h2>Understanding Zakat</h2>
+            </div>
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-icon">📖</div>
+                    <h3>What is Zakat?</h3>
+                    <p>Zakat is one of the Five Pillars of Islam. It is a mandatory charitable contribution, typically
+                        2.5% of one's eligible wealth.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">⏱️</div>
+                    <h3>Haul (One Year)</h3>
+                    <p>Zakat on savings and assets is due after holding them for one complete lunar year above the nisab
+                        threshold.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">📊</div>
+                    <h3>Nisab Threshold</h3>
+                    <p>Nisab is the minimum amount of wealth that makes one eligible to pay zakat. It's typically
+                        equivalent to 85 grams of gold.</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">🎁</div>
+                    <h3>Who Receives Zakat?</h3>
+                    <p>Zakat is distributed to 8 categories of recipients including the poor, needy, zakat collectors,
+                        and those in debt.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 ZakatCalc. Made with ❤️ for the Ummah.</p>
+            <small>Note: This calculator provides estimates. Please consult with local scholars for specific
+                rulings.</small>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
